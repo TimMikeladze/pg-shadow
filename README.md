@@ -16,6 +16,8 @@ app ──(Postgres protocol)──▶ pgshadow ──▶ Postgres / Timescale C
 - **Cheap for Postgres.** Validations are batched (one round trip checks up to 256 cached results). Statements that run faster than a check stop being cached once they've been timed. Statements whose tables change constantly stop being cached for a while.
 - **Rust**, built on [pgwire](https://crates.io/crates/pgwire) message types, [pg_query](https://crates.io/crates/pg_query) (Postgres's own parser) and [foyer](https://crates.io/crates/foyer) (hybrid memory + disk cache).
 
+How the check works, the benchmarks and where pgshadow doesn't help are written up in [A Postgres cache that never serves stale data](docs/blog/2026-12-06-never-stale-postgres-cache.md).
+
 ## Quick start
 
 ```bash
