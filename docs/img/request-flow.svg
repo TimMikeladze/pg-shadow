@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="496" viewBox="0 0 840 496" role="img" aria-label="How pgshadow handles a query: pass through, miss, invalidated, or hit">
+<title>How pgshadow handles a query: pass through, miss, invalidated, or hit</title>
+ <style>
+  text{font-family:Inter,'Helvetica Neue',Helvetica,Arial,sans-serif;fill:#0b0b0b;font-size:13px}
+  .m{fill:#52514e;font-size:12px}
+  .c{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px}
+  .b{font-weight:600}
+  .t{font-weight:600;font-size:15px}
+  .box{fill:#ffffff;stroke:#c9c7c1;stroke-width:1}
+  .grp{fill:#f3f2ef;stroke:#e6e5e1;stroke-width:1}
+  .hit{fill:#eaf2fc;stroke:#2a78d6;stroke-width:1}
+  .warn{fill:#fdf0ea;stroke:#eb6834;stroke-width:1}
+  .ln{stroke:#52514e;stroke-width:1.3;fill:none}
+  .lb{stroke:#2a78d6;stroke-width:1.5;fill:none}
+  .lo{stroke:#eb6834;stroke-width:1.5;fill:none}
+  .life{stroke:#c9c7c1;stroke-width:1;stroke-dasharray:4 4}
+ </style>
+ <defs>
+  <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#52514e"/></marker>
+  <marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#2a78d6"/></marker>
+  <marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#eb6834"/></marker>
+ </defs>
+<rect width="840" height="496" fill="#fcfcfb"/>
+<rect x="310" y="18" width="220" height="40" rx="20" class="box"/>
+<text x="420" y="43" text-anchor="middle" class="b">Query from the app</text>
+<polyline points="420,58 420,94" class="ln" marker-end="url(#a)"/>
+<polygon points="420,94 515,128 420,162 325,128" class="box"/>
+<text x="420" y="133" text-anchor="middle" class="b">Cacheable?</text>
+<text x="300" y="108" text-anchor="end" class="m">plain SELECT, opted-in tables,</text>
+<text x="300" y="124" text-anchor="end" class="m">built-in deterministic functions,</text>
+<text x="300" y="140" text-anchor="end" class="m">no writes in this transaction,</text>
+<text x="300" y="156" text-anchor="end" class="m">takes 3 ms or more on Postgres</text>
+<rect x="600" y="98" width="220" height="60" rx="6" class="box"/>
+<text x="710.0" y="124.0" text-anchor="middle" class="b">Pass through</text>
+<text x="710.0" y="140.0" text-anchor="middle" class="m">forwarded byte for byte</text>
+<polyline points="515,128 600,128" class="ln" marker-end="url(#a)"/>
+<text x="547" y="120" text-anchor="middle" class="m">no</text>
+<polyline points="420,162 420,204" class="ln" marker-end="url(#a)"/>
+<text x="428" y="188" text-anchor="start" class="m">yes</text>
+<polygon points="420,204 515,238 420,272 325,238" class="box"/>
+<text x="420" y="243" text-anchor="middle" class="b">In the cache?</text>
+<text x="300" y="234" text-anchor="end" class="m">key: request bytes, role,</text>
+<text x="300" y="250" text-anchor="end" class="m">search_path and session settings</text>
+<rect x="600" y="208" width="220" height="60" rx="6" class="box"/>
+<text x="710.0" y="226.0" text-anchor="middle" class="b">Miss</text>
+<text x="710.0" y="242.0" text-anchor="middle" class="m">snapshot and query in one write,</text>
+<text x="710.0" y="258.0" text-anchor="middle" class="m">result stored with the snapshot</text>
+<polyline points="515,238 600,238" class="ln" marker-end="url(#a)"/>
+<text x="547" y="230" text-anchor="middle" class="m">no</text>
+<polyline points="420,272 420,314" class="ln" marker-end="url(#a)"/>
+<text x="428" y="298" text-anchor="start" class="m">yes</text>
+<polygon points="420,314 515,348 420,382 325,348" class="box"/>
+<text x="420" y="353" text-anchor="middle" class="b">Still valid?</text>
+<text x="300" y="344" text-anchor="end" class="m">validate(), batched with other hits,</text>
+<text x="300" y="360" text-anchor="end" class="m">one round trip, 250 ms timeout</text>
+<rect x="600" y="318" width="220" height="60" rx="6" class="warn"/>
+<text x="710.0" y="336.0" text-anchor="middle" class="b">Changed or timed out</text>
+<text x="710.0" y="352.0" text-anchor="middle" class="m">entry dropped,</text>
+<text x="710.0" y="368.0" text-anchor="middle" class="m">query runs on Postgres</text>
+<polyline points="515,348 600,348" class="ln" marker-end="url(#a)"/>
+<text x="547" y="340" text-anchor="middle" class="m">no</text>
+<polyline points="420,382 420,424" class="ln" marker-end="url(#a)"/>
+<text x="428" y="408" text-anchor="start" class="m">yes</text>
+<rect x="310" y="424" width="220" height="54" rx="6" class="hit"/>
+<text x="420.0" y="447.0" text-anchor="middle" class="b">Hit</text>
+<text x="420.0" y="463.0" text-anchor="middle" class="m">cached bytes returned</text>
+</svg>

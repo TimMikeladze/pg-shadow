@@ -2,3 +2,4 @@
 *.log
 __pycache__/
 bench/.fly-bench
+.DS_Store

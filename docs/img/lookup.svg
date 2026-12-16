@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="470" viewBox="0 0 840 470" role="img" aria-label="How a query finds its cached entry, what the entry holds, and the check with Postgres">
+<title>How a query finds its cached entry, what the entry holds, and the check with Postgres</title>
+ <style>
+  text{font-family:Inter,'Helvetica Neue',Helvetica,Arial,sans-serif;fill:#0b0b0b;font-size:13px}
+  .m{fill:#52514e;font-size:12px}
+  .c{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px}
+  .b{font-weight:600}
+  .t{font-weight:600;font-size:15px}
+  .box{fill:#ffffff;stroke:#c9c7c1;stroke-width:1}
+  .grp{fill:#f3f2ef;stroke:#e6e5e1;stroke-width:1}
+  .hit{fill:#eaf2fc;stroke:#2a78d6;stroke-width:1}
+  .warn{fill:#fdf0ea;stroke:#eb6834;stroke-width:1}
+  .ln{stroke:#52514e;stroke-width:1.3;fill:none}
+  .lb{stroke:#2a78d6;stroke-width:1.5;fill:none}
+  .lo{stroke:#eb6834;stroke-width:1.5;fill:none}
+  .life{stroke:#c9c7c1;stroke-width:1;stroke-dasharray:4 4}
+ </style>
+ <defs>
+  <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#52514e"/></marker>
+  <marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#2a78d6"/></marker>
+  <marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#eb6834"/></marker>
+ </defs>
+<rect width="840" height="470" fill="#fcfcfb"/>
+<rect x="20" y="30" width="360" height="64" rx="6" class="box"/>
+<text x="200.0" y="50.0" text-anchor="middle" class="b">Parse and classify</text>
+<text x="200.0" y="66.0" text-anchor="middle" class="m">pg_query, remembered per query text</text>
+<text x="200.0" y="82.0" text-anchor="middle" class="m">not cacheable: pass through</text>
+<rect x="20" y="120" width="360" height="64" rx="6" class="box"/>
+<text x="200.0" y="140.0" text-anchor="middle" class="b">Build the key</text>
+<text x="200.0" y="156.0" text-anchor="middle" class="m">xxh3-128 of the request bytes</text>
+<text x="200.0" y="172.0" text-anchor="middle" class="m">plus the session&#x27;s settings hash</text>
+<polyline points="200,94 200,120" class="ln" marker-end="url(#a)"/>
+<rect x="20" y="210" width="360" height="64" rx="6" class="box"/>
+<text x="200.0" y="230.0" text-anchor="middle" class="b">Look up the entry</text>
+<text x="200.0" y="246.0" text-anchor="middle" class="m">same request bytes, younger than cache.ttl</text>
+<text x="200.0" y="262.0" text-anchor="middle" class="m">no entry: miss, run on Postgres</text>
+<polyline points="200,184 200,210" class="ln" marker-end="url(#a)"/>
+<rect x="20" y="300" width="360" height="64" rx="6" class="box"/>
+<text x="200.0" y="320.0" text-anchor="middle" class="b">Check it with Postgres</text>
+<text x="200.0" y="336.0" text-anchor="middle" class="m">changed or timed out:</text>
+<text x="200.0" y="352.0" text-anchor="middle" class="m">drop the entry, run on Postgres</text>
+<polyline points="200,274 200,300" class="ln" marker-end="url(#a)"/>
+<rect x="20" y="390" width="360" height="64" rx="6" class="hit"/>
+<text x="200.0" y="418.0" text-anchor="middle" class="b">Send the saved bytes</text>
+<text x="200.0" y="434.0" text-anchor="middle" class="m">the reply exactly as Postgres sent it</text>
+<polyline points="200,364 200,390" class="ln" marker-end="url(#a)"/>
+<rect x="440" y="20" width="380" height="270" rx="10" class="grp"/>
+<text x="460" y="46" text-anchor="start" class="t">Result cache, inside pgshadow</text>
+<rect x="460" y="62" width="160" height="58" rx="6" class="hit"/>
+<text x="540.0" y="87.0" text-anchor="middle" class="b">Memory</text>
+<text x="540.0" y="103.0" text-anchor="middle" class="m">512 MB by default</text>
+<rect x="640" y="62" width="160" height="58" rx="6" class="box"/>
+<text x="720.0" y="87.0" text-anchor="middle" class="b">Disk, optional</text>
+<text x="720.0" y="103.0" text-anchor="middle" class="m">8 GB, survives restarts</text>
+<rect x="460" y="140" width="340" height="130" rx="6" class="box"/>
+<text x="630.0" y="177.0" text-anchor="middle" class="b">One entry</text>
+<text x="630.0" y="193.0" text-anchor="middle" class="c">request, response</text>
+<text x="630.0" y="209.0" text-anchor="middle" class="c">snapshot, epoch, settings</text>
+<text x="630.0" y="225.0" text-anchor="middle" class="c">tables: name -&gt; oid, fingerprint</text>
+<text x="630.0" y="241.0" text-anchor="middle" class="c">role, search_path, funcs</text>
+<rect x="440" y="310" width="380" height="130" rx="10" class="grp"/>
+<text x="460" y="336" text-anchor="start" class="t">Postgres</text>
+<rect x="460" y="350" width="340" height="74" rx="6" class="warn"/>
+<text x="630.0" y="375.0" text-anchor="middle" class="b">pgshadow.validate()</text>
+<text x="630.0" y="391.0" text-anchor="middle" class="m">changelog since the snapshot,</text>
+<text x="630.0" y="407.0" text-anchor="middle" class="m">fingerprints, names, role, settings</text>
+<polyline points="380,242 420,242 420,205 460,205" class="lb" marker-end="url(#ab)" marker-start="url(#ab)"/>
+<polyline points="380,332 420,332 420,387 460,387" class="ln" marker-end="url(#a)" marker-start="url(#a)"/>
+</svg>

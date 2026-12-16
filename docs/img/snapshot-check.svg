@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="384" viewBox="0 0 940 384" role="img" aria-label="Timeline of five transactions and which ones invalidate a cached result">
+<title>Timeline of five transactions and which ones invalidate a cached result</title>
+ <style>
+  text{font-family:Inter,'Helvetica Neue',Helvetica,Arial,sans-serif;fill:#0b0b0b;font-size:13px}
+  .m{fill:#52514e;font-size:12px}
+  .c{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px}
+  .b{font-weight:600}
+  .t{font-weight:600;font-size:15px}
+  .box{fill:#ffffff;stroke:#c9c7c1;stroke-width:1}
+  .grp{fill:#f3f2ef;stroke:#e6e5e1;stroke-width:1}
+  .hit{fill:#eaf2fc;stroke:#2a78d6;stroke-width:1}
+  .warn{fill:#fdf0ea;stroke:#eb6834;stroke-width:1}
+  .ln{stroke:#52514e;stroke-width:1.3;fill:none}
+  .lb{stroke:#2a78d6;stroke-width:1.5;fill:none}
+  .lo{stroke:#eb6834;stroke-width:1.5;fill:none}
+  .life{stroke:#c9c7c1;stroke-width:1;stroke-dasharray:4 4}
+ </style>
+ <defs>
+  <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#52514e"/></marker>
+  <marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#2a78d6"/></marker>
+  <marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#eb6834"/></marker>
+ </defs>
+<rect width="940" height="384" fill="#fcfcfb"/>
+<text x="20" y="30" text-anchor="start" class="t">Which writes invalidate a result cached at snapshot 1042:1047:1042,1045</text>
+<line x1="330" y1="64" x2="330" y2="300" stroke="#2a78d6" stroke-width="1.5"/>
+<line x1="530" y1="64" x2="530" y2="300" stroke="#2a78d6" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="330" y="58" text-anchor="middle" class="m">result cached</text>
+<text x="530" y="58" text-anchor="middle" class="m">hit: validate()</text>
+<text x="20" y="96" text-anchor="start" class="c">xid 1040</text>
+<text x="84" y="96" text-anchor="start" class="m">UPDATE orders</text>
+<rect x="230" y="84" width="70" height="16" rx="3" fill="#c9c7c1" opacity="0.85"/>
+<circle cx="300" cy="92" r="5" fill="#0b0b0b"/>
+<text x="620" y="96" text-anchor="start" class="m">committed before the snapshot: ignored</text>
+<text x="20" y="140" text-anchor="start" class="c">xid 1042</text>
+<text x="84" y="140" text-anchor="start" class="m">UPDATE orders</text>
+<rect x="270" y="128" width="180" height="16" rx="3" fill="#eb6834" opacity="0.85"/>
+<circle cx="450" cy="136" r="5" fill="#0b0b0b"/>
+<text x="620" y="140" text-anchor="start" class="m">running at the snapshot, then committed: invalid</text>
+<text x="20" y="184" text-anchor="start" class="c">xid 1045</text>
+<text x="84" y="184" text-anchor="start" class="m">UPDATE orders</text>
+<rect x="290" y="172" width="300" height="16" rx="3" fill="#c9c7c1" opacity="0.85"/>
+<text x="620" y="184" text-anchor="start" class="m">still running at the check: not counted yet</text>
+<text x="20" y="228" text-anchor="start" class="c">xid 1047</text>
+<text x="84" y="228" text-anchor="start" class="m">UPDATE orders</text>
+<rect x="370" y="216" width="120" height="16" rx="3" fill="#eb6834" opacity="0.85"/>
+<circle cx="490" cy="224" r="5" fill="#0b0b0b"/>
+<text x="620" y="228" text-anchor="start" class="m">started after the snapshot, committed: invalid</text>
+<text x="20" y="272" text-anchor="start" class="c">xid 1049</text>
+<text x="84" y="272" text-anchor="start" class="m">UPDATE customers</text>
+<rect x="390" y="260" width="80" height="16" rx="3" fill="#c9c7c1" opacity="0.85"/>
+<circle cx="470" cy="268" r="5" fill="#0b0b0b"/>
+<text x="620" y="272" text-anchor="start" class="m">wrote a table the query didn&#x27;t read: ignored</text>
+<circle cx="236" cy="320" r="5" fill="#0b0b0b"/><text x="248" y="324" text-anchor="start" class="m">commit</text>
+<text x="20" y="348" text-anchor="start" class="m">The cached query reads orders. validate() looks for a committed changelog row for orders</text>
+<text x="20" y="366" text-anchor="start" class="m">with xid ≥ 1047 or xid in (1042, 1045). One index probe per table.</text>
+</svg>
